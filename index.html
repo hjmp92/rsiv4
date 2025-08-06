@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <title>RSI Multi-Timeframe</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { padding: 8px; border-bottom: 1px solid #ccc; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>RSI Multi-Timeframe Monitor</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Criptomoeda</th>
+        <th>15m</th>
+        <th>1h</th>
+        <th>4h</th>
+        <th>1d</th>
+        <th>Gráfico</th>
+      </tr>
+    </thead>
+    <tbody id="table-body">
+    </tbody>
+  </table>
+
+  <script>
+    const coins = [
+      { name: "Bitcoin", symbol: "BTCUSDT" },
+      { name: "Ethereum", symbol: "ETHUSDT" },
+      { name: "Solana", symbol: "SOLUSDT" },
+      { name: "XRP", symbol: "XRPUSDT" },
+      { name: "Litecoin", symbol: "LTCUSDT" },
+      { name: "Binance Coin", symbol: "BNBUSDT" },
+      { name: "Dogecoin", symbol: "DOGEUSDT" },
+      { name: "Chainlink", symbol: "LINKUSDT" },
+      { name: "Aave", symbol: "AAVEUSDT" },
+      { name: "Ondo", symbol: "ONDOUSDT" },
+      { name: "Maker", symbol: "MKRUSDT" },
+      { name: "Pendle", symbol: "PENDLEUSDT" },
+      { name: "Sui", symbol: "SUIUSDT" },
+      { name: "Jupiter", symbol: "JUPUSDT" },
+      { name: "Ethena", symbol: "ENAUSDT" },
+      { name: "Kamino", symbol: "KAMIOUSDT" }
+    ];
+
+    const table = document.getElementById("table-body");
+
+    coins.forEach(coin => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${coin.name} (${coin.symbol})</td>
+        <td>...</td>
+        <td>...</td>
+        <td>...</td>
+        <td>...</td>
+        <td><a href="https://www.tradingview.com/chart/?symbol=BINANCE:${coin.symbol}" target="_blank">Ver Gráfico</a></td>
+      `;
+      table.appendChild(row);
+    });
+  </script>
+</body>
+</html>
